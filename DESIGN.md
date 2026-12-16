@@ -27,11 +27,11 @@ Use Traditional Chinese UI system fonts (`Noto Sans TC`, `Microsoft JhengHei`, t
 
 ## Components and layout
 
-- Fixed desktop navigation rail with clear grouped links and an active course state.
+- Fixed desktop navigation rail with clear grouped links and an active course state. Keep course discovery in the top navigation only; avoid repeating primary destinations in the rail.
 - White top bar with compact primary navigation and a student account menu.
 - Wide, horizontally scrollable course table; emphasize meaningful nonzero counts.
 - Right rail groups reminders by task and date; avoid turning every row into a card.
-- Lower modules use content-specific layouts: agenda, term history list, and campus links.
+- Lower modules use content-specific layouts: a unified personal agenda with school calendar dates, term history list, and campus links. Align module card edges on desktop.
 - Use thin rules and one restrained border treatment. Avoid nested cards, decorative gradients, oversized hero metrics, and large banners.
 
 ## Responsive behavior
