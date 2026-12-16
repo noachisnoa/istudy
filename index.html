@@ -27,6 +27,8 @@
       --red: #a33d39;
       --red-soft: #fff0ee;
       --sidebar-width: 244px;
+      --rail-width: 318px;
+      --column-gap: 20px;
       --topbar-height: 68px;
       --radius: 12px;
       --shadow: 0 8px 24px rgb(21 50 75 / 7%);
@@ -112,7 +114,7 @@
     .overview-link .icon { width: 16px; height: 16px; color: var(--brand); }
     .overview-link.is-due strong { color: var(--amber); }
 
-    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 318px); align-items: stretch; gap: 20px; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) var(--rail-width); align-items: stretch; gap: var(--column-gap); }
     .surface { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
     .course-surface { min-width: 0; overflow: hidden; }
     .section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px 14px; }
@@ -180,7 +182,7 @@
     .announcement-item .task-meta span { margin-right: 7px; }
     .no-task { padding: 18px 0 14px; color: var(--muted); font-size: 12px; }
 
-    .lower-grid { display: grid; grid-template-columns: 1.05fr 1fr .9fr; align-items: stretch; gap: 20px; margin-top: 22px; }
+    .lower-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) var(--rail-width); align-items: stretch; gap: var(--column-gap); margin-top: 22px; }
     .lower-module { min-width: 0; padding: 17px 18px 16px; }
     .lower-module .section-head { padding: 0 0 12px; }
     .lower-module .section-heading { font-size: 16px; }
@@ -225,15 +227,15 @@
 
     @media (min-width: 1500px) {
       .content { padding-right: 38px; padding-left: 38px; }
-      .dashboard-grid { grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; }
-      .lower-grid { gap: 24px; }
+      .dashboard-grid { grid-template-columns: minmax(0, 1fr) var(--rail-width); }
+      .lower-grid { gap: var(--column-gap); }
     }
     @media (max-width: 1180px) {
-      :root { --sidebar-width: 218px; }
+      :root { --sidebar-width: 218px; --rail-width: 286px; --column-gap: 16px; }
       .topbar { padding: 0 22px; }
       .content { padding-right: 22px; padding-left: 22px; }
-      .dashboard-grid { grid-template-columns: minmax(0, 1fr) 286px; gap: 16px; }
-      .lower-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .dashboard-grid { grid-template-columns: minmax(0, 1fr) var(--rail-width); }
+      .lower-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--column-gap); }
       .campus-module { grid-column: 1 / -1; }
       .campus-list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 18px; }
     }
