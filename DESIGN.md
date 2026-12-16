@@ -10,16 +10,13 @@ An operations dashboard for learning, built around a recognizable course table a
 
 ## Palette
 
-- Brand / primary action: `#075FA8`
-- Deep ink: `#15324B`
-- Body text: `#334B60`
-- Muted text: `#52697D`
-- Page ground: `#F3F6F9`
-- Surface: `#FFFFFF`
-- Rule: `#DCE5EC`
-- Selected surface: `#EAF3FA`
-- Pending: `#9A5700` on `#FFF2D8`
-- Success / completed: `#1D6B51` on `#E9F4EF`
+- Primary indigo: `#0E0B66`
+- Teal accent: `#00D7AC` for active indicators and key interaction states
+- Pale blue: `#D5EBFF` for selected and supporting surfaces
+- Coral: `#FF855C` for due and urgent states
+- Lavender: `#8F8CD1` for secondary rules and decorative detail
+- Body and muted text use darker indigo-derived tones for readable contrast.
+- White surfaces sit on a very light blue-tinted page ground.
 
 ## Type and spacing
 
