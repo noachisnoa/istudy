@@ -16,7 +16,7 @@ An operations dashboard for learning, built around a recognizable course table a
 - Coral: `#FF855C` for due and urgent states
 - Lavender: `#8F8CD1` for secondary rules and decorative detail
 - Body and muted text use darker indigo-derived tones for readable contrast.
-- White surfaces sit on a very light blue-tinted page ground.
+- White surfaces sit on the pale blue page ground; the course table uses a teal header and alternating blue rows.
 
 ## Type and spacing
 
@@ -25,10 +25,10 @@ Use Traditional Chinese UI system fonts (`Noto Sans TC`, `Microsoft JhengHei`, t
 ## Components and layout
 
 - Fixed desktop navigation rail with clear grouped links and an active course state. Keep course discovery in the top navigation only; avoid repeating primary destinations in the rail.
-- White top bar with compact primary navigation and a student account menu.
+- White top bar with the clickable Taipei Tech wordmark, compact primary navigation, and a student account menu.
 - Wide, horizontally scrollable course table; emphasize meaningful nonzero counts.
 - Right rail groups reminders by task and date; avoid turning every row into a card.
-- Lower modules use content-specific layouts: a unified personal agenda with school calendar dates, term history list, and campus links. Align module card edges on desktop.
+- Below the course dashboard, use compact summary cards, then align the unified agenda, term history, recommended course discovery, and campus information in a four-column row. Keep the final campus column aligned to the reminder rail above.
 - Use thin rules and one restrained border treatment. Avoid nested cards, decorative gradients, oversized hero metrics, and large banners.
 
 ## Responsive behavior
