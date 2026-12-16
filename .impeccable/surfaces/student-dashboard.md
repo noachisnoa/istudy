@@ -6,7 +6,7 @@
 
 **OWN-WORLD:** Taipei Tech blue carries navigation and action; white reading surfaces, dark blue ink, restrained amber due states, and precise table rules keep the university identity visible without imitating the old legacy interface.
 
-**STORY:** The student opens the page, scans current courses, spots due work or a near exam, opens the correct classroom, then checks one unified personal agenda (including school calendar dates) or completed courses by term.
+**STORY:** The student opens the page, scans current courses, spots due work or a near exam, opens the correct classroom, then checks one unified personal agenda (including school calendar dates) or the completed-course record by term.
 
 **FIRST VIEWPORT:** A compact NTUT header and left navigation frame a wide course table. Course discovery appears once in the top navigation. A right rail holds assignments, exams, and announcements. No large banner pushes course work below the fold.
 
