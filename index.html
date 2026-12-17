@@ -221,6 +221,9 @@
     .assignment-course-group { overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:#fff; }
     .assignment-course-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 17px; border-bottom:1px solid var(--line); background:#F6FAFF; }
     .assignment-course-heading h2 { margin:0; color:var(--brand-ink); font-size:14px; }
+    .assignment-course-heading h2 button { padding:0; border:0; background:transparent; color:inherit; font:inherit; font-weight:750; text-align:left; cursor:pointer; }
+    .assignment-course-heading h2 button:hover { color:var(--brand-strong); text-decoration:underline; text-underline-offset:3px; }
+    .assignment-course-heading h2 button:focus-visible { outline:2px solid var(--brand-strong); outline-offset:3px; }
     .assignment-course-heading span { color:var(--muted); font-size:11px; }
     .assignment-items { margin:0; padding:0; list-style:none; }
     .assignment-items li { display:grid; grid-template-columns:minmax(0,1fr) 145px; align-items:center; gap:14px; padding:13px 17px; border-top:1px solid #E3E8F5; }
@@ -651,7 +654,7 @@
       const query=taskSearch.value.trim().toLocaleLowerCase('zh-Hant'); const courseFilter=taskCourseSelect.value;
       const visible=assignmentData.filter(task => (taskStatus==='all'||(taskStatus==='pending'?task.status==='pending':task.status==='submitted'))&&(courseFilter==='all'||task.course===courseFilter)&&((task.title+' '+task.course).toLocaleLowerCase('zh-Hant').includes(query)));
       const grouped=new Map(); visible.forEach(task=>{if(!grouped.has(task.course))grouped.set(task.course,[]);grouped.get(task.course).push(task);});
-      taskGroups.innerHTML=grouped.size?[...grouped].map(([course,tasks])=>'<section class="assignment-course-group"><header class="assignment-course-heading"><h2>'+course+'</h2><span>'+tasks.length+' 項作業</span></header><ul class="assignment-items">'+tasks.map(task=>'<li><div><button class="assignment-title-button" type="button" data-task-id="'+task.id+'">'+task.title+'</button><small>'+(task.status==='submitted'?'已繳交・點標題檢視':'待繳交・查看說明與繳交方式')+'</small></div><time>'+ (task.status==='submitted'?'已繳交':'截止 '+task.due)+'</time></li>').join('')+'</ul></section>').join(''):'<div class="empty-assignment-list">目前沒有符合條件的作業。</div>';
+      taskGroups.innerHTML=grouped.size?[...grouped].map(([course,tasks])=>'<section class="assignment-course-group"><header class="assignment-course-heading"><h2><button type="button" data-course-id="'+course+'">'+course+'</button></h2><span>'+tasks.length+' 項作業</span></header><ul class="assignment-items">'+tasks.map(task=>'<li><div><button class="assignment-title-button" type="button" data-task-id="'+task.id+'">'+task.title+'</button><small>'+(task.status==='submitted'?'已繳交・點標題檢視':'待繳交・查看說明與繳交方式')+'</small></div><time>'+ (task.status==='submitted'?'已繳交':'截止 '+task.due)+'</time></li>').join('')+'</ul></section>').join(''):'<div class="empty-assignment-list">目前沒有符合條件的作業。</div>';
       document.getElementById('assignment-pending-total').textContent=assignmentData.filter(task=>task.status==='pending').length;
     }
     function openTask(id) {
@@ -671,7 +674,7 @@
       const fileLink=document.getElementById('uploaded-file-link'); fileLink.hidden=!submitted||!activeTask.fileUrl; if(activeTask.fileUrl)fileLink.href=activeTask.fileUrl;
     }
     document.querySelectorAll('#assignments .task-title').forEach((link,index)=>link.addEventListener('click',event=>{event.preventDefault();showPage('assignment-view');openTask(['a1','a2','a3'][index]);}));
-    document.getElementById('assignment-groups').addEventListener('click',event=>{const button=event.target.closest('[data-task-id]');if(button)openTask(button.dataset.taskId);});
+    document.getElementById('assignment-groups').addEventListener('click',event=>{const taskButton=event.target.closest('[data-task-id]');if(taskButton){openTask(taskButton.dataset.taskId);return;}const courseButton=event.target.closest('[data-course-id]');if(courseButton){const firstTask=assignmentData.find(task=>task.course===courseButton.dataset.courseId&&(taskStatus==='all'||(taskStatus==='pending'?task.status==='pending':task.status==='submitted')));if(firstTask)openTask(firstTask.id);}});
     document.getElementById('back-to-assignments').addEventListener('click',()=>{taskDetailView.hidden=true;taskListView.hidden=false;renderTaskGroups();});
     document.getElementById('assignment-file').addEventListener('change',event=>{const file=event.target.files[0];document.getElementById('selected-file-name').textContent=file?file.name:'選擇檔案上傳';document.getElementById('submit-feedback').textContent='';});
     document.getElementById('submit-assignment').addEventListener('click',()=>{const file=document.getElementById('assignment-file').files[0];if(!file){document.getElementById('submit-feedback').textContent='請先選擇要繳交的檔案。';return;}activeTask.file=file;activeTask.fileUrl=URL.createObjectURL(file);activeTask.status='submitted';openTask(activeTask.id);});
