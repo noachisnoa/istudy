@@ -191,8 +191,17 @@
 
     .lower-grid { display: none; }
     .assignment-view[hidden] { display: none !important; }
-    .assignment-view { margin-top: 24px; }
-    .assignment-heading { margin: 0 0 16px; color: var(--brand-ink); font-size: 26px; }
+    .assignment-view { margin-top: 4px; }
+    .assignment-hero { display:flex; align-items:center; gap:16px; margin-bottom:22px; padding:22px 24px; border:1px solid #B7DAF6; border-radius:var(--radius); background:var(--brand-soft); }
+    .assignment-hero .icon { display:grid; width:48px; height:48px; flex:0 0 auto; place-items:center; border-radius:12px; background:white; color:var(--brand-strong); }
+    .assignment-hero .icon svg { width:25px; height:25px; }
+    .assignment-hero-copy { flex:1; }
+    .assignment-kicker { margin:0 0 3px; color:var(--brand-strong); font-size:11px; font-weight:750; }
+    .assignment-heading { margin:0; color:var(--brand-ink); font-size:28px; line-height:1.25; }
+    .assignment-description { margin:5px 0 0; color:var(--muted); font-size:12px; }
+    .assignment-total { display:grid; justify-items:end; color:var(--brand-strong); }
+    .assignment-total strong { font-size:28px; line-height:1; font-variant-numeric:tabular-nums; }
+    .assignment-total span { margin-top:5px; color:var(--muted); font-size:11px; }
     .assignment-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:14px; border:1px solid var(--line); border-radius:var(--radius); background:#fff; }
     .assignment-controls select,.assignment-controls input { min-height:38px; padding:0 10px; border:1px solid var(--line-strong); border-radius:7px; background:white; color:var(--brand-ink); }
     .assignment-filters { display:flex; gap:5px; margin-left:auto; }
@@ -308,6 +317,10 @@
       .course-table th:first-child, .course-table td:first-child { padding-left: 14px; }
       .course-table th:last-child, .course-table td:last-child { padding-right: 14px; }
       .table-footer { padding: 10px 14px; }
+      .assignment-hero { align-items:flex-start; gap:12px; padding:16px; }
+      .assignment-hero .icon { width:40px; height:40px; }
+      .assignment-total { margin-left:auto; }
+      .assignment-heading { font-size:23px; }
       .lower-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; margin-top: 16px; }
       .campus-module { grid-column: auto; }
       .campus-list { grid-template-columns: minmax(0, 1fr); }
@@ -442,7 +455,7 @@
       <section class="assignment-view" id="discovery-view" hidden aria-labelledby="discovery-heading"><h1 class="assignment-heading" id="discovery-heading">課程探索</h1><p class="assignment-note">依主題瀏覽校內開放的跨域與自學課程。</p><ul class="destination-list"><li>人工智慧與資料應用</li><li>永續設計與創新思維</li><li>職場英文與表達</li></ul></section>
       <section class="assignment-view" id="campus-view" hidden aria-labelledby="campus-heading"><h1 class="assignment-heading" id="campus-heading">校園資訊</h1><p class="assignment-note">校園公告、學習資源與平台協助。</p><ul class="destination-list"><li>校園最新消息</li><li>圖書館與學習資源</li><li>常見問題</li><li>系統建議回報</li></ul></section>
       <section class="assignment-view" id="assignment-view" hidden aria-labelledby="assignment-heading">
-        <h1 class="assignment-heading" id="assignment-heading">我的作業</h1>
+        <div class="assignment-hero"><span class="icon" data-icon="clipboard"></span><div class="assignment-hero-copy"><p class="assignment-kicker">個人學習 / 任務管理</p><h1 class="assignment-heading" id="assignment-heading">我的作業</h1><p class="assignment-description">依課程與繳交狀態整理作業，直接展開繳交。</p></div><div class="assignment-total"><strong id="assignment-pending-total">14</strong><span>件待繳交</span></div></div>
         <p class="assignment-note">以下為部分示意作業；繳交狀態僅留在本頁，不會連線或上傳至 iStudy。</p>
         <div class="assignment-controls"><label for="assignment-course">課程</label><select id="assignment-course"><option>所有課程</option><option>婚姻與家庭</option><option>基本設計（一）</option><option>媒體與社會</option></select><div class="assignment-filters"><button type="button" aria-pressed="true">待繳交 14</button><button type="button" aria-pressed="false">已繳交 3</button><button type="button" aria-pressed="false">全部 17</button></div><input type="search" placeholder="搜尋作業" aria-label="搜尋作業"></div>
         <ul class="assignment-items"><li><div><strong>家庭訪談紀錄繳交</strong><small>婚姻與家庭・1151_婚姻與家庭_366847</small></div><span>截止 12/18</span><b>待繳交</b><button type="button">繳交作業</button></li><li><div><strong>專題報導（作品）</strong><small>婚姻與家庭・1151_婚姻與家庭_366847</small></div><span>截止 12/20</span><b>待繳交</b><button type="button">繳交作業</button></li><li><div><strong>專題報導（說明文）</strong><small>婚姻與家庭・1151_婚姻與家庭_366847</small></div><span>截止 12/22</span><b>待繳交</b><button type="button">繳交作業</button></li></ul>
@@ -542,6 +555,7 @@
           || (!viewId && label === '我的課程');
         if (selected) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
       });
+      document.title = viewId === 'assignment-view' ? '我的作業｜北科大 iStudy' : viewId === 'discovery-view' ? '課程探索｜北科大 iStudy' : viewId === 'campus-view' ? '校園資訊｜北科大 iStudy' : '我的課程｜北科大 iStudy';
       window.scrollTo({ top: 0, behavior: 'smooth' });
       closeSidebar();
     }
