@@ -30,7 +30,9 @@ Students use the dashboard between classes on desktop and mobile, often to open 
 
 - My Courses is the primary content and retains a table-based browsing pattern.
 - Assignments, upcoming exams, and course announcements appear beside the course list.
-- Calendar, learning history, course discovery, and campus information appear below the primary work area.
+- Course discovery and campus information are separate destinations in the left navigation; they are not repeated in a home-page card row.
+- The home page ends after the course table and learning reminders. Calendar and completed-course shortcuts are omitted from the home page because they are secondary destinations.
+- My Assignments has a dedicated view with one course selector, status filters, and a direct submission entry on each assignment. Submission is a visual prototype and does not upload to iStudy.
 - Learning History means courses completed in prior academic years and terms; it does not mean weekly activity or study time.
 - My Settings belongs in the student account menu.
 - This repository starts without application code or backend data. All displayed names, counts, and dates are illustrative and must be replaced by authenticated iStudy data before production use.

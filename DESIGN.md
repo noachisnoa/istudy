@@ -6,7 +6,7 @@ Students check the dashboard between classes on a laptop or phone, often in shor
 
 ## Direction
 
-An operations dashboard for learning, built around a recognizable course table and clear reminders. Use Taipei Tech blue for navigation and actions, warm amber only for due or pending states, and neutral white surfaces for long reading. The existing Figma brief pins the structure: courses lead, reminders sit beside them, and supporting history and campus information follow below.
+An operations dashboard for learning, built around a recognizable course table and clear reminders. Use Taipei Tech blue for navigation and actions, warm amber only for due or pending states, and neutral white surfaces for long reading. The home view ends after the course table and reminders; course exploration and campus information are separate left-rail destinations, and the header wordmark returns to the home view.
 
 ## Palette
 
@@ -24,11 +24,11 @@ Use Traditional Chinese UI system fonts (`Noto Sans TC`, `Microsoft JhengHei`, t
 
 ## Components and layout
 
-- Fixed desktop navigation rail with clear grouped links and an active course state. Keep course discovery in the top navigation only; avoid repeating primary destinations in the rail.
-- White top bar with the clickable Taipei Tech wordmark, compact primary navigation, and a student account menu.
+- Fixed desktop navigation rail with clear grouped links and an active destination state.
+- White top bar with the clickable Taipei Tech wordmark; destination switching happens in the left rail.
 - Wide, horizontally scrollable course table; emphasize meaningful nonzero counts.
 - Right rail groups reminders by task and date; avoid turning every row into a card.
-- Below the course dashboard, use compact summary cards, then align the unified agenda, term history, recommended course discovery, and campus information in a four-column row. Keep the final campus column aligned to the reminder rail above.
+- Keep secondary calendar and completed-course cards off the home view; preserve the course list and immediate reminders as the daily focus.
 - Use thin rules and one restrained border treatment. Avoid nested cards, decorative gradients, oversized hero metrics, and large banners.
 
 ## Responsive behavior
