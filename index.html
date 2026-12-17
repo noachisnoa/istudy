@@ -223,14 +223,15 @@
     .assignment-course-heading h2 { margin:0; color:var(--brand-ink); font-size:14px; }
     .assignment-course-heading span { color:var(--muted); font-size:11px; }
     .assignment-items { margin:0; padding:0; list-style:none; }
-    .assignment-items li { display:grid; grid-template-columns:minmax(0,1fr) 120px 125px; align-items:center; gap:14px; padding:13px 17px; border-top:1px solid #E3E8F5; }
+    .assignment-items li { display:grid; grid-template-columns:minmax(0,1fr) 145px; align-items:center; gap:14px; padding:13px 17px; border-top:1px solid #E3E8F5; }
     .assignment-items li:first-child { border-top:0; }
     .assignment-items strong,.assignment-items small { display:block; }
-    .assignment-items strong { color:var(--brand-ink); font-size:13px; }
+    .assignment-title-button { display:block; padding:0; border:0; background:transparent; color:var(--brand-strong); font:inherit; font-size:13px; font-weight:750; text-align:left; cursor:pointer; }
+    .assignment-items .assignment-title-button { min-height:0; border:0; border-radius:0; background:transparent; color:var(--brand-strong); }
+    .assignment-title-button:hover { color:var(--brand-ink); text-decoration:underline; text-underline-offset:3px; }
+    .assignment-title-button:focus-visible { outline:2px solid var(--brand-strong); outline-offset:3px; }
     .assignment-items small { margin-top:4px; color:var(--muted); font-size:11px; }
     .assignment-items time { color:var(--amber); font-size:11px; font-weight:700; }
-    .assignment-open { min-height:34px; padding:0 10px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--brand-strong); font-size:11px; font-weight:700; }
-    .assignment-open:hover { border-color:var(--brand); background:var(--brand-soft); }
     .empty-assignment-list { padding:24px; border:1px solid var(--line); border-radius:var(--radius); background:#fff; color:var(--muted); text-align:center; }
     .back-to-assignments { display:inline-flex; align-items:center; gap:5px; min-height:34px; margin-bottom:14px; padding:0 10px; border:1px solid var(--line); border-radius:6px; background:white; color:var(--brand-strong); font-size:12px; font-weight:700; }
     .back-to-assignments .icon { width:16px; height:16px; }
@@ -365,7 +366,7 @@
       .assignment-filters button { flex:1; }
       .assignment-items li { grid-template-columns:minmax(0,1fr) auto; gap:8px 10px; padding:12px; }
       .assignment-items time { grid-column:1; }
-      .assignment-open { grid-column:2; grid-row:1 / span 2; }
+      .assignment-items li { grid-template-columns:minmax(0,1fr) 105px; }
       .assignment-detail-grid { grid-template-columns:minmax(0,1fr); }
       .assignment-detail-head { align-items:flex-start; flex-direction:column; padding:16px; }
       .lower-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; margin-top: 16px; }
@@ -650,7 +651,7 @@
       const query=taskSearch.value.trim().toLocaleLowerCase('zh-Hant'); const courseFilter=taskCourseSelect.value;
       const visible=assignmentData.filter(task => (taskStatus==='all'||(taskStatus==='pending'?task.status==='pending':task.status==='submitted'))&&(courseFilter==='all'||task.course===courseFilter)&&((task.title+' '+task.course).toLocaleLowerCase('zh-Hant').includes(query)));
       const grouped=new Map(); visible.forEach(task=>{if(!grouped.has(task.course))grouped.set(task.course,[]);grouped.get(task.course).push(task);});
-      taskGroups.innerHTML=grouped.size?[...grouped].map(([course,tasks])=>'<section class="assignment-course-group"><header class="assignment-course-heading"><h2>'+course+'</h2><span>'+tasks.length+' 項作業</span></header><ul class="assignment-items">'+tasks.map(task=>'<li><div><strong>'+task.title+'</strong><small>'+(task.status==='submitted'?'已繳交':'待繳交・'+task.format)+'</small></div><time>'+ (task.status==='submitted'?'已繳交':'截止 '+task.due)+'</time><button class="assignment-open" type="button" data-task-id="'+task.id+'">'+(task.status==='submitted'?'檢視繳交':'查看作業')+'</button></li>').join('')+'</ul></section>').join(''):'<div class="empty-assignment-list">目前沒有符合條件的作業。</div>';
+      taskGroups.innerHTML=grouped.size?[...grouped].map(([course,tasks])=>'<section class="assignment-course-group"><header class="assignment-course-heading"><h2>'+course+'</h2><span>'+tasks.length+' 項作業</span></header><ul class="assignment-items">'+tasks.map(task=>'<li><div><button class="assignment-title-button" type="button" data-task-id="'+task.id+'">'+task.title+'</button><small>'+(task.status==='submitted'?'已繳交・點標題檢視':'待繳交・查看說明與繳交方式')+'</small></div><time>'+ (task.status==='submitted'?'已繳交':'截止 '+task.due)+'</time></li>').join('')+'</ul></section>').join(''):'<div class="empty-assignment-list">目前沒有符合條件的作業。</div>';
       document.getElementById('assignment-pending-total').textContent=assignmentData.filter(task=>task.status==='pending').length;
     }
     function openTask(id) {
