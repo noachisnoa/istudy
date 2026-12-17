@@ -6,9 +6,9 @@
 
 **OWN-WORLD:** Taipei Tech blue carries navigation and action; white reading surfaces, dark blue ink, restrained amber due states, and precise table rules keep the university identity visible without imitating the old legacy interface.
 
-**STORY:** The student scans current courses and reminders, opens the pending-work list from its home-page reminder, sees only courses with open assignments, opens an assignment for its instructions, submits a file, then can revisit the submitted file during the session.
+**STORY:** The student scans current courses and reminders, opens the pending-work list from the sidebar or the home-page summary, sees only courses with open assignments, opens an assignment for its instructions, submits a file, then can revisit the submitted file during the session.
 
-**FIRST VIEWPORT:** A compact NTUT header and left navigation frame a wide course table. The wordmark returns home; destinations switch from the left rail. A right rail holds assignments, exams, and announcements. The pending-work panel opens its assignment list; there is no duplicate assignment destination in the sidebar.
+**FIRST VIEWPORT:** A compact NTUT header and left navigation frame a wide course table. The wordmark returns home; destinations switch from the left rail. A right rail holds exams and announcements. The sidebar item and the pending-work summary both open the assignment list, which replaces the course table and rail.
 
 **FORM:** Course-list dashboard, pinned by the user's words: “以我的課程列表為首頁主要內容” and the supplied Figma direction. `seed: none (pinned)`.
 

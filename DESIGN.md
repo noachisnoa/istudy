@@ -27,6 +27,7 @@ Use Traditional Chinese UI system fonts (`Noto Sans TC`, `Microsoft JhengHei`, t
 - Fixed desktop navigation rail with clear grouped links and an active destination state.
 - White top bar with the clickable Taipei Tech wordmark; destination switching happens in the left rail.
 - Wide, horizontally scrollable course table; emphasize meaningful nonzero counts.
+- Assignment list and assignment detail replace the course table and right rail in the same central area; never stack them. Each has its own URL hash and a visible back link.
 - Right rail groups reminders by task and date; avoid turning every row into a card.
 - Keep secondary calendar and completed-course cards off the home view; preserve the course list and immediate reminders as the daily focus.
 - Use thin rules and one restrained border treatment. Avoid nested cards, decorative gradients, oversized hero metrics, and large banners.
