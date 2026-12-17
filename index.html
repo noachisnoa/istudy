@@ -123,6 +123,10 @@
     .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) var(--rail-width); align-items: stretch; gap: var(--column-gap); }
     .surface { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 3px 12px rgb(14 11 102 / 5%); }
     .course-surface { min-width: 0; overflow: hidden; }
+    .dashboard-grid.is-assignment-view { grid-template-columns: minmax(0, 1fr); }
+    .dashboard-grid.is-assignment-view .course-surface,
+    .dashboard-grid.is-assignment-view .right-rail { display: none; }
+    .dashboard-grid.is-assignment-view > .assignment-view { grid-column: 1; min-width: 0; }
     .section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px 14px; }
     .section-heading { margin: 0; color: var(--brand-ink); font-size: 18px; font-weight: 750; letter-spacing: -.02em; }
     .section-subtitle { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
@@ -479,14 +483,6 @@
         </section>
 
         <aside class="right-rail" aria-label="學習提醒">
-          <section class="surface rail-section" id="assignments" aria-labelledby="assignments-title">
-            <div class="rail-head"><h2 class="rail-title" id="assignments-title"><a class="assignment-entry-link" href="#assignment-view" data-show-assignments><span class="icon" data-icon="clipboard"></span>待繳作業 <span class="nav-count is-urgent">14</span></a></h2><a class="text-link" href="#assignment-view" data-show-assignments>全部 <span class="icon" data-icon="chevron-right"></span></a></div>
-            <ul class="task-list">
-              <li class="task-item"><span class="task-mark is-due" aria-hidden="true"></span><div class="task-main"><a class="task-title" href="#courses">家庭訪談紀錄</a><div class="task-meta"><span>婚姻與家庭</span><span class="deadline">12/18（五）截止</span></div></div></li>
-              <li class="task-item"><span class="task-mark is-due" aria-hidden="true"></span><div class="task-main"><a class="task-title" href="#courses">婚姻與家庭專題報導（作品）</a><div class="task-meta"><span>婚姻與家庭</span><span class="deadline">12/20 截止</span></div></div></li>
-              <li class="task-item"><span class="task-mark is-due" aria-hidden="true"></span><div class="task-main"><a class="task-title" href="#courses">婚姻與家庭專題報導（說明文）</a><div class="task-meta"><span>婚姻與家庭</span><span class="deadline">12/22 截止</span></div></div></li>
-            </ul>
-          </section>
           <section class="surface rail-section" id="exams" aria-labelledby="exams-title">
             <div class="rail-head"><h2 class="rail-title" id="exams-title"><span class="icon" data-icon="edit"></span>近期考試</h2><a class="text-link" href="#exams">考試列表 <span class="icon" data-icon="chevron-right"></span></a></div>
             <ul class="task-list">
@@ -602,10 +598,15 @@
     sidebar.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeSidebar));
 
     const mainContent = document.getElementById('main-content');
+    const dashboardGrid = document.querySelector('.dashboard-grid');
+    const assignmentView = document.getElementById('assignment-view');
+    dashboardGrid.append(assignmentView);
     function showPage(viewId = '') {
       [...mainContent.children].forEach((child) => {
+        if (child === dashboardGrid) { child.hidden = Boolean(viewId && viewId !== 'assignment-view'); return; }
         child.hidden = child.classList.contains('assignment-view') ? child.id !== viewId : Boolean(viewId);
       });
+      dashboardGrid.classList.toggle('is-assignment-view', viewId === 'assignment-view');
       if (viewId === 'assignment-view') { taskDetailView.hidden = true; taskListView.hidden = false; renderTaskGroups(); }
       document.querySelectorAll('.nav-link').forEach((link) => {
         const label = link.querySelector('.nav-label')?.textContent;
