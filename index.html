@@ -413,7 +413,7 @@
       <p class="nav-heading">個人學習</p>
       <nav aria-label="個人學習功能">
         <ul class="nav-list">
-          <li><a class="nav-link" href="#courses" aria-current="page"><span class="icon" data-icon="grid"></span><span class="nav-label">我的課程</span></a></li>
+          <li><a class="nav-link" href="#top" aria-current="page"><span class="icon" data-icon="grid"></span><span class="nav-label">我的課程</span></a></li>
           <li><a class="nav-link" href="#assignments"><span class="icon" data-icon="clipboard"></span><span class="nav-label">待繳作業</span><span class="nav-count is-urgent" data-pending-total>14</span></a></li>
           <li><a class="nav-link" href="#exams"><span class="icon" data-icon="edit"></span><span class="nav-label">我的考試</span><span class="nav-count">2</span></a></li>
           <li><a class="nav-link" href="#messages"><span class="icon" data-icon="message"></span><span class="nav-label">訊息中心</span><span class="nav-count">0</span></a></li>
@@ -510,7 +510,7 @@
 
         <section class="assignment-view" id="assignment-view" hidden aria-labelledby="assignment-heading">
           <div id="assignment-list-view">
-            <a class="back-to-assignments" href="#courses"><span class="icon" data-icon="chevron-left"></span>返回我的課程</a>
+            <a class="back-to-assignments" href="#top"><span class="icon" data-icon="chevron-left"></span>返回我的課程</a>
             <div class="assignment-hero"><span class="icon" data-icon="clipboard"></span><div class="assignment-hero-copy"><h1 class="assignment-heading" id="assignment-heading" tabindex="-1">待繳作業</h1><p class="assignment-description">列出待繳交與仍開放中的作業。選擇作業查看說明與繳交方式。</p></div><div class="assignment-total"><strong data-pending-total>14</strong><span>件待繳交</span></div></div>
             <div class="assignment-controls"><label for="assignment-course">課程</label><select id="assignment-course"><option value="all">所有有作業的課程</option></select><input type="search" id="assignment-search" placeholder="搜尋作業名稱或課程" aria-label="搜尋作業"><div class="assignment-filters" role="group" aria-label="作業狀態"><button type="button" data-task-filter="all" aria-pressed="true">全部開放中</button><button type="button" data-task-filter="pending" aria-pressed="false">待繳交</button><button type="button" data-task-filter="submitted" aria-pressed="false">已繳交</button></div></div>
             <p class="demo-notice"><span class="icon" data-icon="info"></span><span>示意功能：作業內容為範例，繳交只在此頁模擬，檔案不會傳送至 iStudy。</span></p>
@@ -636,7 +636,7 @@
       taskDetailView.hidden = !taskId;
       let marked = false;
       document.querySelectorAll('.nav-link').forEach((link) => {
-        const selected = !marked && link.getAttribute('href') === (viewId ? hash : '#courses');
+        const selected = !marked && link.getAttribute('href') === (viewId ? hash : '#top');
         if (selected) { link.setAttribute('aria-current', 'page'); marked = true; } else link.removeAttribute('aria-current');
       });
       document.title = `${title}｜北科大 iStudy`;
